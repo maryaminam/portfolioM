@@ -1,4 +1,4 @@
-﻿:root {
+:root {
       --bg: #f5f4f1;
       --surface: #ffffff;
       --surface-soft: #efede8;
@@ -19,44 +19,6 @@
       --radius-xl: 24px;
       --container: 1160px;
       --font: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color-scheme: light;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0e0f10;
-        --surface: #141516;
-        --surface-soft: #191b1d;
-        --surface-raised: #1d1f21;
-        --text: #f4f4f2;
-        --text-soft: #a4a4a0;
-        --text-faint: #7f8080;
-        --border: #2a2c2e;
-        --border-strong: #3a3d40;
-        --shadow: 0 18px 40px rgba(0, 0, 0, 0.34);
-        --accent: #0f766e;
-        --accent-hover: #0b5d57;
-        --accent-contrast: #f8fbfa;
-        --hero-vignette: radial-gradient(circle at center, rgba(0, 0, 0, 0) 56%, rgba(0, 0, 0, 0.28) 100%);
-        color-scheme: dark;
-      }
-    }
-
-    html[data-theme="light"] {
-      --bg: #f5f4f1;
-      --surface: #ffffff;
-      --surface-soft: #efede8;
-      --surface-raised: #f9f8f6;
-      --text: #121212;
-      --text-soft: #5d5d5d;
-      --text-faint: #7d7d7d;
-      --border: #d9d6cf;
-      --border-strong: #bfb9af;
-      --shadow: 0 18px 40px rgba(0, 0, 0, 0.06);
-      --accent: #0f766e;
-      --accent-hover: #0b5d57;
-      --accent-contrast: #f7fbfa;
-      --hero-vignette: radial-gradient(circle at center, rgba(255, 255, 255, 0) 56%, rgba(0, 0, 0, 0.06) 100%);
       color-scheme: light;
     }
 
@@ -340,14 +302,6 @@
       min-height: 70vh;
     }
 
-    .hero-kicker {
-      margin: 0 0 1rem;
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: var(--text-faint);
-    }
-
     .hero-name {
       margin: 0;
       font-size: clamp(3.4rem, 9vw, 6.4rem);
@@ -372,38 +326,6 @@
       font-size: 1.05rem;
       line-height: 1.68;
       color: var(--text-soft);
-    }
-
-    .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.9rem;
-      margin-top: 2rem;
-      max-width: 42rem;
-    }
-
-    .stat-card {
-      padding: 1rem 1rem 0.95rem;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      background: var(--surface);
-    }
-
-    .stat-number {
-      font-size: clamp(1.8rem, 4vw, 2.45rem);
-      line-height: 1;
-      letter-spacing: -0.06em;
-      font-weight: 700;
-      color: var(--accent);
-      display: inline-flex;
-      align-items: baseline;
-      gap: 0.1rem;
-    }
-
-    .stat-label {
-      margin-top: 0.45rem;
-      color: var(--text-soft);
-      font-size: 0.9rem;
     }
 
     .hero-actions {
@@ -444,18 +366,6 @@
       color: var(--accent-contrast);
     }
 
-    .button-secondary {
-      background: var(--surface);
-      color: var(--text);
-      border-color: var(--border);
-    }
-
-    .button-secondary:hover {
-      background: var(--surface-raised);
-      border-color: var(--border-strong);
-      color: var(--text);
-    }
-
     .text-link {
       font-size: 0.96rem;
       font-weight: 600;
@@ -473,8 +383,7 @@
       justify-content: center;
     }
 
-    .glitch-panel,
-    .focus-panel {
+    .glitch-panel {
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       background: var(--surface);
@@ -511,44 +420,6 @@
 
     .hero-glitch .center-vignette {
       background: transparent;
-    }
-
-    .focus-panel {
-      padding: 1rem 1.1rem 1.05rem;
-    }
-
-    .focus-label {
-      margin: 0 0 0.55rem;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--text-faint);
-    }
-
-    .focus-list {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      display: grid;
-      gap: 0.55rem;
-      color: var(--text-soft);
-      font-size: 0.96rem;
-    }
-
-    .focus-list li {
-      display: flex;
-      gap: 0.55rem;
-      align-items: flex-start;
-    }
-
-    .focus-list li::before {
-      content: "";
-      width: 0.45rem;
-      height: 0.45rem;
-      border-radius: 999px;
-      background: var(--border-strong);
-      margin-top: 0.5rem;
-      flex: 0 0 auto;
     }
 
     .case-list {
@@ -655,10 +526,6 @@
       background: var(--surface-raised);
     }
 
-    .project-card.is-coming-soon {
-      background: var(--surface-soft);
-    }
-
     .project-topline {
       display: flex;
       justify-content: space-between;
@@ -758,10 +625,6 @@
       opacity: 0.6;
       transform: scale(1.08);
       transition: opacity 180ms ease, transform 180ms ease;
-      mix-blend-mode: screen;
-    }
-
-    html[data-theme="light"] .shape-blur-surface::before {
       mix-blend-mode: multiply;
     }
 
@@ -772,6 +635,7 @@
         radial-gradient(circle at 82% 32%, rgba(97, 179, 220, 0.16), rgba(97, 179, 220, 0) 38%),
         radial-gradient(circle at 50% 80%, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0) 40%);
       opacity: 0.5;
+      mix-blend-mode: screen;
     }
 
     .shape-blur-surface:hover::before {
@@ -799,14 +663,6 @@
       display: grid;
       gap: 0.45rem;
       max-width: 58ch;
-    }
-
-    .teaser-banner__kicker {
-      margin: 0;
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--text-faint);
     }
 
     .teaser-banner__title {
@@ -1051,12 +907,6 @@
       background: var(--surface-raised);
     }
 
-    .contact-note {
-      margin: 0;
-      color: var(--text-soft);
-      font-size: 0.92rem;
-    }
-
     .form-status {
       min-height: 1.1rem;
       color: var(--text-soft);
@@ -1090,14 +940,6 @@
       transform: translateY(0);
     }
 
-    .hero-stats .stat-card:nth-child(2) {
-      transition-delay: 80ms;
-    }
-
-    .hero-stats .stat-card:nth-child(3) {
-      transition-delay: 160ms;
-    }
-
     @media (max-width: 960px) {
       .hero-grid,
       .skills-shell,
@@ -1107,10 +949,6 @@
 
       .hero-copy {
         min-height: auto;
-      }
-
-      .hero-stats {
-        max-width: none;
       }
 
       .skill-groups {
@@ -1161,10 +999,6 @@
 
       .hero-line {
         max-width: 16ch;
-      }
-
-      .hero-stats {
-        grid-template-columns: 1fr;
       }
 
       .teaser-banner {

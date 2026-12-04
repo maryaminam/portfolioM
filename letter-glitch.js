@@ -77,6 +77,8 @@
       this.grid = { columns: 0, rows: 0 };
       this.isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       this.resizeObserver = null;
+      this.visibilityObserver = null;
+      this.isInView = true;
 
       this.lettersAndSymbols = Array.from(this.options.characters);
       this.fontSize = 16;
@@ -84,6 +86,7 @@
       this.charHeight = 20;
 
       this.handleResize = this.handleResize.bind(this);
+      this.handleVisibilityChange = this.handleVisibilityChange.bind(this);
       this.animate = this.animate.bind(this);
 
       this.mount();
@@ -225,6 +228,30 @@
       this.animationFrameId = requestAnimationFrame(this.animate);
     }
 
+    start() {
+      if (this.animationFrameId || !this.isInView || document.hidden) {
+        return;
+      }
+
+      this.lastGlitchTime = performance.now();
+      this.animationFrameId = requestAnimationFrame(this.animate);
+    }
+
+    stop() {
+      if (this.animationFrameId) {
+        cancelAnimationFrame(this.animationFrameId);
+        this.animationFrameId = null;
+      }
+    }
+
+    handleVisibilityChange() {
+      if (document.hidden) {
+        this.stop();
+      } else {
+        this.start();
+      }
+    }
+
     handleResize() {
       clearTimeout(this.resizeTimeout);
       this.resizeTimeout = setTimeout(() => {
@@ -261,15 +288,30 @@
         window.addEventListener('resize', this.handleResize);
       }
 
-      this.animationFrameId = requestAnimationFrame(this.animate);
+      if (window.IntersectionObserver) {
+        this.visibilityObserver = new IntersectionObserver((entries) => {
+          this.isInView = entries.some((entry) => entry.isIntersecting);
+          if (this.isInView) {
+            this.start();
+          } else {
+            this.stop();
+          }
+        });
+        this.visibilityObserver.observe(this.container);
+      }
+
+      document.addEventListener('visibilitychange', this.handleVisibilityChange);
+      this.start();
     }
 
     destroy() {
-      if (this.animationFrameId) {
-        cancelAnimationFrame(this.animationFrameId);
-      }
-
+      this.stop();
       clearTimeout(this.resizeTimeout);
+      document.removeEventListener('visibilitychange', this.handleVisibilityChange);
+
+      if (this.visibilityObserver) {
+        this.visibilityObserver.disconnect();
+      }
 
       if (this.resizeObserver) {
         this.resizeObserver.disconnect();
