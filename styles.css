@@ -249,7 +249,7 @@ html[data-theme="dark"] .icon-moon, html[data-theme="light"] .icon-sun { display
 .hero-inner {
   width: min(var(--container), 100% - 2 * var(--gutter));
   margin-inline: auto;
-  padding: 104px 0 72px;
+  padding: 96px 0 56px;
   display: flex; flex-direction: column; justify-content: space-between;
   gap: 2rem;
   position: relative;
@@ -264,7 +264,7 @@ html[data-theme="dark"] .icon-moon, html[data-theme="light"] .icon-sun { display
 
 .hero-name {
   margin: 0;
-  font-size: clamp(4.2rem, 15.5vw, 15rem);
+  font-size: clamp(4.2rem, min(15.5vw, 22svh), 15rem);
   line-height: .84;
   letter-spacing: -.055em;
   font-weight: 600;
