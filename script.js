@@ -230,7 +230,7 @@
   }
 
   // 2. Hexdump background built from real text about Maryam.
-  const source = 'MARYAM INAM // DATA ENGINEERING // MACHINE LEARNING // CYBERSECURITY // SUPARCO // WBRAINS // NATIONAL CERT // XGBOOST DJANGO FASTAPI REACT // BURP SUITE NMAP METASPLOIT // RAWALPINDI PK // ';
+  const source = 'MARYAM INAM // DATA ENGINEERING // MACHINE LEARNING // CYBERSECURITY // SPACEORG // WBRAINS // NATIONAL CERT // XGBOOST DJANGO FASTAPI REACT // BURP SUITE NMAP METASPLOIT // RAWALPINDI PK // ';
   function buildHexdump() {
     const lineH = 18;
     const charW = 7.3;
@@ -636,9 +636,9 @@
     whoami() {
       print('<span class="t-acc">Maryam Inam</span>');
       print('Software engineer · Data engineering · Machine learning · Cybersecurity');
-      print('Research Assistant at SUPARCO. Co-founder of WBRAINS. NUST Software Engineering graduate.');
+      print('Research Assistant at SpaceOrg. Co-founder of WBRAINS. NUST Software Engineering graduate.');
       print('Before that: National CERT, Lynx Information Security and NLC. Based in Rawalpindi, PK.');
-      print('I build systems that tell humans from bots, phishing from mail, and signal from noise.');
+      print('I build systems that tell humans from bots, phishing from mail and signal from noise.');
     },
     about() { commands.whoami(); },
     ls(args) {
@@ -703,7 +703,7 @@
     async scan() {
       const lines = [
         [300, '<span class="t-faint">Starting scan of</span> maryam.portfolio <span class="t-faint">(authorized)</span>'],
-        [500, '<span class="t-ok">[+]</span> Active role found · Research Assistant, SUPARCO'],
+        [500, '<span class="t-ok">[+]</span> Active role found · Research Assistant, SpaceOrg'],
         [380, '<span class="t-ok">[+]</span> 3 internships verified · National CERT, Lynx Information Security, NLC'],
         [380, `<span class="t-ok">[+]</span> ${projects.length} case files indexed · security, AI &amp; data, full-stack`],
         [420, `<span class="t-ok">[+]</span> ${projects.filter((p) => p.url).length} live deployments found · ${projects.filter((p) => p.url).map((p) => escapeHtml(p.name)).join(', ')}`],
