@@ -89,7 +89,48 @@
   const menuToggle = $('#menuToggle');
   const brandPath = $('#brandPath');
   const navAnchors = $$('a', navLinks);
-  const sectionPaths = { home: 'home', whoami: 'whoami', experience: 'field-log', projects: 'case-files', skills: 'capabilities', contact: 'contact' };
+  const sectionPaths = { home: '', whoami: '/whoami', experience: '/field-log', projects: '/case-files', skills: '/capabilities', contact: '/contact' };
+
+  // The brand is a shell prompt: it backspaces the old section and types the new one.
+  const brand = $('.brand');
+  const brandName = $('#brandName');
+  let pathTarget = '';
+  let pathTimer = null;
+  function typePath(target) {
+    if (target === pathTarget) return;
+    pathTarget = target;
+    clearTimeout(pathTimer);
+    if (reducedMotion) { brandPath.textContent = target; return; }
+    brand.classList.add('is-typing');
+    (function step() {
+      const cur = brandPath.textContent;
+      if (!target.startsWith(cur)) {
+        brandPath.textContent = cur.slice(0, -1);
+        pathTimer = setTimeout(step, 28);
+      } else if (cur.length < target.length) {
+        brandPath.textContent = target.slice(0, cur.length + 1);
+        pathTimer = setTimeout(step, 55 + Math.random() * 45);
+      } else {
+        brand.classList.remove('is-typing');
+      }
+    })();
+  }
+
+  // Hovering the name decodes it, like the hero.
+  let brandScrambling = false;
+  brand.addEventListener('pointerenter', () => {
+    if (brandScrambling || reducedMotion) return;
+    brandScrambling = true;
+    const word = 'maryam';
+    const glyphs = 'abcdefghijklmnopqrstuvwxyz#%&*/<>0123456789';
+    let frame = 0;
+    const id = setInterval(() => {
+      frame++;
+      const reveal = Math.floor(frame / 2);
+      brandName.textContent = [...word].map((ch, i) => (i < reveal ? ch : glyphs[(Math.random() * glyphs.length) | 0])).join('');
+      if (reveal >= word.length) { clearInterval(id); brandName.textContent = word; brandScrambling = false; }
+    }, 40);
+  });
 
   let scrollTicking = false;
   function onScroll() {
@@ -109,7 +150,7 @@
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       const id = entry.target.id;
-      brandPath.textContent = sectionPaths[id] || id;
+      typePath(sectionPaths[id] ?? `/${id}`);
       navAnchors.forEach((a) => {
         if (a.getAttribute('href') === `#${id}`) a.setAttribute('aria-current', 'true');
         else a.removeAttribute('aria-current');
