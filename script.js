@@ -230,7 +230,7 @@
   }
 
   // 2. Hexdump background built from real text about Maryam.
-  const source = 'MARYAM INAM // SECURITY TESTING // FULL-STACK ENGINEERING // APPLIED AI // NATIONAL CERT // BURP SUITE NMAP METASPLOIT // DJANGO REACT FASTAPI // RAG LANGCHAIN XGBOOST // RAWALPINDI PK // ';
+  const source = 'MARYAM INAM // DATA ENGINEERING // MACHINE LEARNING // CYBERSECURITY // SUPARCO // WBRAINS // NATIONAL CERT // XGBOOST DJANGO FASTAPI REACT // BURP SUITE NMAP METASPLOIT // RAWALPINDI PK // ';
   function buildHexdump() {
     const lineH = 18;
     const charW = 7.3;
@@ -635,18 +635,15 @@
     },
     whoami() {
       print('<span class="t-acc">Maryam Inam</span>');
-      print('Security tester · Full-stack engineer · Applied-AI builder');
-      print('Based in Rawalpindi, PK. Interned at National CERT, Lynx Info and NLC.');
-      print('I test software the way attackers would, then build it so it holds.');
+      print('Software engineer · Data engineering · Machine learning · Cybersecurity');
+      print('Research Assistant at SUPARCO. Co-founder of WBRAINS. NUST Software Engineering graduate.');
+      print('Before that: National CERT, Lynx Information Security and NLC. Based in Rawalpindi, PK.');
+      print('I build systems that tell humans from bots, phishing from mail, and signal from noise.');
     },
     about() { commands.whoami(); },
     ls(args) {
-      if (args[0] && !/^proj/.test(args[0])) {
-        print('about.txt  projects/  skills/  contact.txt  <span class="t-err">wbrains/ (permission denied)</span>');
-        return;
-      }
-      if (!args[0]) {
-        print('about.txt  projects/  skills/  contact.txt  <span class="t-err">wbrains/ (permission denied)</span>');
+      if (!args[0] || !/^proj/.test(args[0])) {
+        print('about.txt  projects/  skills/  contact.txt');
         return;
       }
       projects.forEach((p) => {
@@ -663,14 +660,13 @@
       print(`<span class="t-acc">${p.id} · ${escapeHtml(p.name)}</span>`);
       print(escapeHtml(p.metric));
       if (p.url) print(`live   → <a href="${p.url}" target="_blank" rel="noreferrer">${p.url}</a>`);
-      print(`source → <a href="${p.repo}" target="_blank" rel="noreferrer">${p.repo}</a>`);
+      if (p.repo) print(`source → <a href="${p.repo}" target="_blank" rel="noreferrer">${p.repo}</a>`);
       window.open(p.url || p.repo, '_blank', 'noopener');
     },
     cat(args) {
       const f = (args[0] || '').toLowerCase();
       if (f === 'about.txt') return commands.whoami();
       if (f === 'contact.txt') return commands.contact();
-      if (f.startsWith('wbrains')) { print('cat: wbrains: Permission denied (clearance level insufficient)', 't-err'); return; }
       print(`cat: ${escapeHtml(f)}: No such file`, 't-err');
     },
     experience() {
@@ -707,11 +703,12 @@
     async scan() {
       const lines = [
         [300, '<span class="t-faint">Starting scan of</span> maryam.portfolio <span class="t-faint">(authorized)</span>'],
-        [500, '<span class="t-ok">[+]</span> 3 internships verified · National CERT, Lynx Info, NLC'],
-        [380, '<span class="t-ok">[+]</span> 8 case files indexed · security, applied AI, full-stack'],
-        [420, '<span class="t-ok">[+]</span> 2 live deployments found · ScamShield, RouteLogix'],
-        [380, '<span class="t-ai">[i]</span> Stack fingerprint: Python · Django · React · FastAPI · LangChain'],
-        [460, '<span class="t-err">[!]</span> 1 classified file found: WBRAINS · access denied'],
+        [500, '<span class="t-ok">[+]</span> Active role found · Research Assistant, SUPARCO'],
+        [380, '<span class="t-ok">[+]</span> 3 internships verified · National CERT, Lynx Information Security, NLC'],
+        [380, `<span class="t-ok">[+]</span> ${projects.length} case files indexed · security, AI &amp; data, full-stack`],
+        [420, `<span class="t-ok">[+]</span> ${projects.filter((p) => p.url).length} live deployments found · ${projects.filter((p) => p.url).map((p) => escapeHtml(p.name)).join(', ')}`],
+        [380, '<span class="t-ai">[i]</span> Stack fingerprint: Python · XGBoost · Django · FastAPI · React · PostgreSQL'],
+        [460, '<span class="t-acc">[★]</span> WBRAINS · nominated for the Rector\'s Gold Medal'],
         [500, '<span class="t-faint">Checking for vulnerabilities…</span>'],
         [700, '<span class="t-ok">[✓]</span> 0 vulnerabilities. Verdict: <span class="t-acc">hire</span>.']
       ];
